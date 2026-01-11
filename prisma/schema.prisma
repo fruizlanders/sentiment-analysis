@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-py"
+  interface = "asyncio"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["prisma"]
+}
+
+model Mention {
+  id            String   @id @default(uuid())
+  platform      String
+  official      String
+  content       String
+  url           String   @unique
+  source_method String
+  sentiment     String?
+  emotion       String?
+  metrics       Json?    // New field for likes, retweets, comments
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  searchResults SearchResult[]
+  @@schema("prisma")
+}
+
+model SearchResult {
+  id          String   @id @default(uuid())
+  searchTerm  String
+  executedAt  DateTime @default(now())
+  mentions    Mention[]
+  @@schema("prisma")
+}

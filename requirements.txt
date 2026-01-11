@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+playwright
+transformers
+torch
+prisma
+python-dotenvazac
+requests
+beautifulsoup4
+bs4
